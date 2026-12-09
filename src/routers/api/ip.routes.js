@@ -1,11 +1,4 @@
-import { readFileSync } from 'node:fs';
-import { Reader } from '@maxmind/geoip2-node';
-
 import express from "express";
-import middlewares from "../../middlewares/index.js";
-
-const dbBuffer = readFileSync('./src/utils/GeoLite2-City.mmdb');
-const reader = Reader.openBuffer(dbBuffer);
 
 const router = express.Router();
 
@@ -13,13 +6,11 @@ const router = express.Router();
 router.get("/:ip", async (req, res, next) => {
   try {
     const { ip } = req.params;
-    const response = reader.city(ip)
-    
     const returnResponse = {  
-      continent: response.continent ? response.continent.names.en : "Unknown Region",
-      country_name: response.country ? response.country.names.en : "Unknown Country",
-      region: response.city ? response.city.names.en : "Unknown City",
-      city: response.city ? response.city.names.en : "Unknown City",
+      continent: "Unknown Region",
+      country_name: "Unknown Country",
+      region: "Unknown City",
+      city: "Unknown City",
     }
     return res.status(200).json({status: 200, response: returnResponse})
 
