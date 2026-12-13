@@ -23,6 +23,8 @@ const serverSchema = new mongoose.Schema(
     premium: { type: Boolean, default: false },
     workshop: [{ type: mongoose.Types.ObjectId, ref: "uploads" }],
     visits: { type: Number, default: 0 },
+    publicPlaytime: { type: Number, default: 0 },
+    privatePlaytime: { type: Number, default: 0 },
     // la option del mongoose.Schema() (timestamps) ya añade esto.
     //createdAt: { type: Date, immutable: true },
     thirdparty: {
