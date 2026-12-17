@@ -149,6 +149,7 @@ const serverSchema = new mongoose.Schema(
       gunsys: { type: String, default: "RCL" },
       map: { type: String, default: "Bricktops" },
       skybox: { type: String, default: "Default" },
+      ambient: { type: String, default: "Default" },
       lobby: { type: String, default: "Default" },
       maxPlayers: { type: Number, default: 700 },
       outscore: { type: Number, default: 0 },
